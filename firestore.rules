@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Recall: each signed-in user can read and write only their own flashcard data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /flashcards_decks/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+      match /flashcards_cards/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+      match /flashcards_days/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+      match /flashcards_topics/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

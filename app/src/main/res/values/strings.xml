@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recall</string>
+    <string name="flash_import_label">Import flash cards</string>
+</resources>

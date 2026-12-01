@@ -1,0 +1,300 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "LLMs & Agents",
+    "description": "Prompting, retrieval, tools and agent loops in practice.",
+    "tags": [
+      "ai",
+      "agents"
+    ],
+    "source": null
+  },
+  "cards": [
+    {
+      "question": "What is a system prompt?",
+      "answer": "Persistent instructions placed before the conversation that set the model's role and rules.",
+      "explanation": "It's still just tokens in the same sequence, so it guides rather than guarantees behaviour.",
+      "tags": [
+        "prompting"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Zero-shot vs few-shot prompting?",
+      "answer": "Zero-shot gives only the instruction; few-shot adds worked examples.",
+      "explanation": "One good example often beats paragraphs of description.",
+      "tags": [
+        "prompting"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is chain-of-thought prompting?",
+      "answer": "Asking the model to reason step by step before answering.",
+      "explanation": "It improves multi-step problems like maths and logic; reasoning models now do this internally.",
+      "tags": [
+        "prompting"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "url": "https://arxiv.org/abs/2201.11903",
+        "author": "Wei et al., 2022"
+      }
+    },
+    {
+      "question": "What is RAG?",
+      "answer": "Retrieval-augmented generation: before the model answers, search your documents for relevant passages and paste them into the prompt, so it answers from them.",
+      "explanation": "Like an open-book exam: the model never learned your company wiki, so a search step finds the 3–5 most relevant passages and hands them over with the question. That lets it use private or recent data and cite sources without retraining. If the search returns the wrong passages, the answer is wrong too.",
+      "tags": [
+        "rag"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "author": "Lewis et al., 2020"
+      }
+    },
+    {
+      "question": "What are the main steps of a RAG pipeline?",
+      "answer": "Ahead of time: split documents into chunks, embed each chunk, store them in an index. Per question: embed the question, fetch the closest chunks, put them in the prompt, generate.",
+      "explanation": "The first half runs once (and again when documents change); the second runs on every question. Retrieval quality usually limits answer quality more than the model does.",
+      "tags": [
+        "rag"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "author": "Lewis et al., 2020"
+      }
+    },
+    {
+      "question": "Why does chunk size matter in RAG?",
+      "answer": "Too small loses context; too large dilutes relevance and wastes tokens.",
+      "explanation": "Overlapping chunks of a few hundred tokens are a common start; tune with evals.",
+      "tags": [
+        "rag"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is hybrid search?",
+      "answer": "Combining keyword (BM25) and vector search results.",
+      "explanation": "Keywords catch exact names and codes; vectors catch paraphrases.",
+      "tags": [
+        "rag"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does a reranker do?",
+      "answer": "Re-scores retrieved passages with a stronger model and keeps the best few.",
+      "explanation": "Cheap retrieval casts a wide net; the reranker picks what actually goes into context.",
+      "tags": [
+        "rag"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is function (tool) calling?",
+      "answer": "The model outputs a structured request to run a tool; the app runs it and returns the result.",
+      "explanation": "The model decides what to call; your code decides whether it's allowed and does it.",
+      "tags": [
+        "tools"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What are structured outputs?",
+      "answer": "Constraining the model to reply in a given schema, such as JSON.",
+      "explanation": "Use them whenever code consumes the answer.",
+      "tags": [
+        "tools"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is an AI agent?",
+      "answer": "A model in a loop with tools: think, act, observe, repeat until done.",
+      "explanation": "The model chooses the next step; the surrounding harness runs it, checks permissions and stops the loop.",
+      "tags": [
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "author": "Anthropic"
+      }
+    },
+    {
+      "question": "Workflow vs agent, as Anthropic defines them?",
+      "answer": "Workflows follow predefined code paths; agents decide their own steps dynamically.",
+      "explanation": "Start with the simplest thing that works; add agency only when the task needs it.",
+      "tags": [
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "author": "Anthropic"
+      }
+    },
+    {
+      "question": "What is the ReAct pattern?",
+      "answer": "Interleaving reasoning traces with actions (tool calls) and their observations.",
+      "explanation": "Thought → Action → Observation, repeated, lets the model correct course from real results.",
+      "tags": [
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "url": "https://arxiv.org/abs/2210.03629",
+        "author": "Yao et al., 2022"
+      }
+    },
+    {
+      "question": "What is MCP?",
+      "answer": "Model Context Protocol: an open standard for connecting AI apps to tools and data.",
+      "explanation": "One MCP server can serve many hosts (Claude, IDEs, other agents) instead of bespoke integrations.",
+      "tags": [
+        "tools"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Model Context Protocol",
+        "url": "https://modelcontextprotocol.io",
+        "author": "MCP"
+      }
+    },
+    {
+      "question": "What is prompt injection?",
+      "answer": "Untrusted text that smuggles instructions to the model.",
+      "explanation": "A web page or email saying 'ignore previous instructions…'. There's no prompt-only fix; limit what the agent can do.",
+      "tags": [
+        "safety"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the 'lethal trifecta' for agent security?",
+      "answer": "Access to private data + exposure to untrusted content + a way to send data out.",
+      "explanation": "With all three, injected instructions can exfiltrate data. Remove at least one.",
+      "tags": [
+        "safety"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is an eval?",
+      "answer": "A repeatable test that scores model or agent outputs on real cases.",
+      "explanation": "Start with 20–50 real examples; every production failure becomes a new case.",
+      "tags": [
+        "evals"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is LLM-as-a-judge?",
+      "answer": "Using a model to grade outputs against a rubric.",
+      "explanation": "Calibrate it against human grades; prefer deterministic checks where possible.",
+      "tags": [
+        "evals"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is prompt caching?",
+      "answer": "Reusing the computed state of an unchanged prompt prefix across calls.",
+      "explanation": "Put stable content first and volatile content last; in agent loops it's the biggest cost lever.",
+      "tags": [
+        "cost"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is context rot?",
+      "answer": "Quality dropping as the context fills with irrelevant or stale material.",
+      "explanation": "Attention is finite; keep only what matters, summarise or offload the rest to files.",
+      "tags": [
+        "context"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why use subagents?",
+      "answer": "To give a subtask a clean, separate context and return only a summary.",
+      "explanation": "The parent context stays small; write the handoff like a ticket.",
+      "tags": [
+        "agents"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What's a good way to stop an agent loop?",
+      "answer": "Always end on something explicit: a final tool, the model ending its turn, or a hard budget.",
+      "explanation": "Budgets on steps, tokens, time and money prevent runaway loops.",
+      "tags": [
+        "agents"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why give an AI the reason behind an instruction?",
+      "answer": "Models generalise from the why, so they handle cases the rule didn't spell out.",
+      "explanation": "'Never use ellipses because a text-to-speech engine reads this' beats 'NEVER use ellipses'.",
+      "tags": [
+        "prompting"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a knowledge cutoff?",
+      "answer": "The date after which the model has no training data.",
+      "explanation": "For fast-moving libraries, fetch current docs into context instead of trusting memory.",
+      "tags": [
+        "limits"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "When should you pick a smaller, cheaper model?",
+      "answer": "For routing, classification, extraction and summarising; save frontier models for planning and review.",
+      "explanation": "Measure cost per completed task, not per token.",
+      "tags": [
+        "cost"
+      ],
+      "timestamp": "",
+      "source": null
+    }
+  ]
+}

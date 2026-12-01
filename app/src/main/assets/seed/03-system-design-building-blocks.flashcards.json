@@ -1,0 +1,289 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "System Design: Building Blocks",
+    "description": "The components most designs are made of.",
+    "tags": [
+      "system-design"
+    ],
+    "source": null
+  },
+  "cards": [
+    {
+      "question": "What does a load balancer do?",
+      "answer": "Spreads incoming requests across several servers.",
+      "explanation": "It adds capacity and removes single points of failure; health checks pull bad servers out of rotation.",
+      "tags": [
+        "load-balancing"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Layer 4 vs layer 7 load balancing?",
+      "answer": "L4 routes by IP and port; L7 routes by HTTP details like path, headers or cookies.",
+      "explanation": "L7 can do smarter routing and TLS termination but costs more CPU.",
+      "tags": [
+        "load-balancing"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Round robin vs least connections?",
+      "answer": "Round robin rotates through servers; least connections picks the least busy one.",
+      "explanation": "Least connections copes better when requests vary a lot in duration.",
+      "tags": [
+        "load-balancing"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why use a cache?",
+      "answer": "To serve repeated reads fast and take load off slower stores.",
+      "explanation": "Memory reads take microseconds; a database round trip takes milliseconds.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is cache-aside (lazy loading)?",
+      "answer": "The app checks the cache, and on a miss reads the DB and fills the cache.",
+      "explanation": "Simple and common; data can be stale until it expires or is invalidated.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Write-through vs write-back caching?",
+      "answer": "Write-through writes cache and DB together; write-back writes the cache first and the DB later.",
+      "explanation": "Write-back is faster but risks losing data if the cache dies before flushing.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is LRU eviction?",
+      "answer": "When full, the cache drops the least recently used item.",
+      "explanation": "A good default because recently used data tends to be used again.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a cache stampede?",
+      "answer": "Many requests miss at once (e.g. a hot key expires) and all hit the database.",
+      "explanation": "Fixes: request coalescing, a lock per key, early refresh, or jittered expiry times.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a CDN?",
+      "answer": "A network of edge servers that cache content close to users.",
+      "explanation": "Cuts latency and origin load for static assets, images and video.",
+      "tags": [
+        "caching"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "SQL vs NoSQL in one line?",
+      "answer": "SQL: fixed schema, joins and strong transactions. NoSQL: flexible models built to scale out.",
+      "explanation": "Choose by access patterns and consistency needs, not hype.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What does an index do?",
+      "answer": "Speeds up lookups on a column at the cost of extra storage and slower writes.",
+      "explanation": "Most are B-trees; add them for the queries you actually run.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does ACID stand for?",
+      "answer": "Atomicity, Consistency, Isolation, Durability.",
+      "explanation": "All-or-nothing transactions, valid states, no interference between concurrent ones, and committed data survives crashes.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What is database replication?",
+      "answer": "Keeping copies of data on several machines.",
+      "explanation": "Improves read capacity and availability; leader-follower is the common setup.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What is sharding?",
+      "answer": "Splitting data across machines by a key so each holds a part.",
+      "explanation": "It scales writes and storage; a bad shard key creates hot spots.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "Why use a message queue?",
+      "answer": "To decouple producers from consumers and absorb bursts of work.",
+      "explanation": "Work is processed asynchronously and retried; e.g. RabbitMQ, SQS.",
+      "tags": [
+        "messaging"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Queue vs pub/sub?",
+      "answer": "A queue delivers each message to one consumer; pub/sub delivers each message to every subscriber.",
+      "explanation": "Kafka topics with consumer groups can do both.",
+      "tags": [
+        "messaging"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is an idempotent operation?",
+      "answer": "One that has the same effect whether it runs once or many times.",
+      "explanation": "Essential with retries; use idempotency keys for payments and other side effects.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does an API gateway do?",
+      "answer": "A single entry point that routes requests to services and handles cross-cutting concerns.",
+      "explanation": "Auth, rate limiting, TLS, request logging and versioning live there instead of in every service.",
+      "tags": [
+        "apis"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a reverse proxy?",
+      "answer": "A server in front of your servers that forwards client requests to them.",
+      "explanation": "Nginx is typical: TLS termination, compression, caching and load balancing.",
+      "tags": [
+        "load-balancing"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is blob (object) storage for?",
+      "answer": "Storing large unstructured files like images, video and backups.",
+      "explanation": "S3-style stores are cheap and durable; keep only the metadata and the URL in the database.",
+      "tags": [
+        "storage"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a rate limiter?",
+      "answer": "It caps how many requests a client can make in a time window.",
+      "explanation": "Protects services from abuse and overload; token bucket and sliding window are common algorithms.",
+      "tags": [
+        "apis"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "How does the token bucket algorithm work?",
+      "answer": "Tokens refill at a steady rate; each request spends one; no token means rejected.",
+      "explanation": "It allows short bursts up to the bucket size while enforcing an average rate.",
+      "tags": [
+        "apis"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "REST vs gRPC?",
+      "answer": "REST: resource URLs over HTTP with JSON. gRPC: typed RPC over HTTP/2 with Protocol Buffers.",
+      "explanation": "gRPC is faster and strongly typed, good between services; REST is simpler for public APIs.",
+      "tags": [
+        "apis"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a WebSocket?",
+      "answer": "A persistent two-way connection between client and server.",
+      "explanation": "Used for chat, live updates and games, where polling would be wasteful.",
+      "tags": [
+        "apis"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is consistent hashing?",
+      "answer": "Placing nodes and keys on a hash ring so adding or removing a node moves only a few keys.",
+      "explanation": "Used by distributed caches and databases like Dynamo and Cassandra.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Dynamo: Amazon's Highly Available Key-value Store",
+        "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+        "author": "DeCandia et al., 2007"
+      }
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "MEGA Program",
+    "description": "Key ideas from the 20-day MEGA Program notes in your Sefira Library.",
+    "tags": [
+      "mega",
+      "ai"
+    ],
+    "source": {
+      "kind": "note",
+      "title": "MEGA Program",
+      "url": "",
+      "author": "Sefira Library"
+    }
+  },
+  "cards": [
+    {
+      "question": "What is a language model, at its core?",
+      "answer": "A stateless next-token predictor.",
+      "explanation": "Memory, tools and loops all live in the harness around it.",
+      "tags": [
+        "mega",
+        "mechanics"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D01 — Mechanics Behind Generative AI",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is a harness?",
+      "answer": "The program around the model: it assembles context, calls the model, runs tools and decides when to stop.",
+      "explanation": "Claude Code, Codex CLI, Cursor and ChatGPT are all harnesses; the same model feels different in each.",
+      "tags": [
+        "mega",
+        "mechanics"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D01 — Mechanics Behind Generative AI",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What actually cures confabulation?",
+      "answer": "Grounding plus verification, not a sterner prompt.",
+      "explanation": "Put real docs or code in context, let the model look things up, and check results with tests.",
+      "tags": [
+        "mega",
+        "mechanics"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D01 — Mechanics Behind Generative AI",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "When should you use structured outputs vs function calling?",
+      "answer": "Structured outputs when code consumes the answer; function calling when the model needs to act.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "mechanics"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D01 — Mechanics Behind Generative AI",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "Where should stable vs volatile content go in a prompt?",
+      "answer": "Stable first, volatile last.",
+      "explanation": "It helps attention and makes prompt caching work.",
+      "tags": [
+        "mega",
+        "context"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D02 — Steering Models Through Context",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "Why externalise state into files?",
+      "answer": "Anything not in a file is lost at session end or compaction.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "context"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D02 — Steering Models Through Context",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is a skill's description for?",
+      "answer": "It's the trigger; the body and scripts load only when needed.",
+      "explanation": "Progressive loading keeps the context small until a skill is actually used.",
+      "tags": [
+        "mega",
+        "context"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D02 — Steering Models Through Context",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is a knowledge system, in MEGA's sense?",
+      "answer": "Well-organised Markdown plus scripts in git that every new session and teammate starts from.",
+      "explanation": "Agents forget between sessions; the files are the memory.",
+      "tags": [
+        "mega",
+        "knowledge"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D03 — Building Knowledge Systems",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "How do you build a style guide agents follow?",
+      "answer": "Mine it from your best work; exemplars beat descriptions; enforce mechanically what you can.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "knowledge"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D03 — Building Knowledge Systems",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What makes parallel agents safe to run?",
+      "answer": "Git worktrees, so each agent has its own checkout.",
+      "explanation": "Once agents run in parallel, your bottleneck becomes review.",
+      "tags": [
+        "mega",
+        "harnesses"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D04 — Working with AI Harnesses",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What makes autonomy safe in a harness?",
+      "answer": "Automatic feedback: hooks, tests, LSP and browser checks.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "harnesses"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D04 — Working with AI Harnesses",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "Why invest in workflows rather than tools?",
+      "answer": "Tools are replaceable implementations of steps; workflows, checks and knowledge compound.",
+      "explanation": "Write workflows as executable Markdown, versioned in git.",
+      "tags": [
+        "mega",
+        "workflows"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D05 — Building Workflows, Not Tool Stacks",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "Deterministic code or the model: which for what?",
+      "answer": "Do everything you can deterministically; use the model only where judgment is needed.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "workflows"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D05 — Building Workflows, Not Tool Stacks",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What are the four agentic primitives?",
+      "answer": "The loop, the instructions, the context and memory, and the tools.",
+      "explanation": "Agent = model + loop + tools; the loop is about 30 lines, the runtime around it is the real work.",
+      "tags": [
+        "mega",
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D06 — Agentic Primitives",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "\"The model proposes, the runtime disposes\" means…?",
+      "answer": "Validate, permission-check, time out and log every tool call the model asks for.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D06 — Agentic Primitives",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "How should you design tools for an agent?",
+      "answer": "Around tasks, not endpoints: validated inputs, focused results, actionable errors.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D07 — Building an Agent",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "How should you choose models inside an agent?",
+      "answer": "Route by task, measure cost per completed task, and escalate on low confidence.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "agents"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D07 — Building an Agent",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What do AGENTS.md, MCP and Agent Skills each carry?",
+      "answer": "AGENTS.md: standing instructions. MCP: tools and data. Skills: procedures.",
+      "explanation": "Tools give ability, skills give know-how.",
+      "tags": [
+        "mega",
+        "standards"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D08 — Agentic Capabilities",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What are the main MCP threats to model?",
+      "answer": "Injection through results, tool poisoning, over-broad OAuth scopes, and unsandboxed local servers.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "standards",
+        "safety"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D08 — Agentic Capabilities",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "When are multiple agents worth it?",
+      "answer": "For context isolation, parallelism or organisational boundaries, not for show.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "multi-agent"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D09 — Multi-Agent Collaboration",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What does delegation succeed or fail on?",
+      "answer": "The brief and the contract: scope, context, output schema, done criteria, failure modes.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "multi-agent"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D09 — Multi-Agent Collaboration",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "Can prompt injection be fixed in the prompt?",
+      "answer": "No. Break the lethal trifecta, separate privileges and control egress.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "reliability",
+        "safety"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D10 — Agent Reliability",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "How should you start an eval suite?",
+      "answer": "With 20–50 real cases, grading outcomes first, with deterministic checks where possible.",
+      "explanation": "Calibrate LLM judges against humans; every failure becomes a test case.",
+      "tags": [
+        "mega",
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D10 — Agent Reliability",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "When agents write the code, where does an engineer's value move?",
+      "answer": "Upstream to deciding what's worth building, and downstream to owning whether it worked.",
+      "explanation": "Product engineering means owning outcomes, not tickets.",
+      "tags": [
+        "mega",
+        "product"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D11 — Mechanics Behind Product Engineering",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What should you state before handing work to an agent?",
+      "answer": "Intent: definition of done, user impact, existing behaviour and desired outcome.",
+      "explanation": "Agents execute what you express, not what you mean.",
+      "tags": [
+        "mega",
+        "product"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D12 — Translating Intent into Agent Work",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is a 'system diff'?",
+      "answer": "A summary of what a change does to behaviour, UX, data, architecture, complexity and operations.",
+      "explanation": "It's how humans review agent changes too big to read line by line.",
+      "tags": [
+        "mega",
+        "verification"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D14 — Verifying Product Outcomes",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "In MEGA, what does 'acceptance is literal' mean?",
+      "answer": "Every criterion maps to evidence, and code that maps to no criterion is scope creep.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "verification"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D14 — Verifying Product Outcomes",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What options does an explicit post-release decision choose between?",
+      "answer": "Expand, revise, simplify, revert, investigate (time-boxed) or stop.",
+      "explanation": "Record the decision and why.",
+      "tags": [
+        "mega",
+        "product"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D15 — Products That Learn After Release",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "How is the autonomy level of a task set?",
+      "answer": "As a dial (L0–L5) based on track record, verification strength, reversibility and blast radius.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "autonomy"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D16 — Mechanics Behind Autonomous Systems",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is an agent control plane?",
+      "answer": "The single, versioned source of truth for agent behaviour: profiles, skills, rules, hooks, tools and environments.",
+      "explanation": "Keep it harness-neutral with thin generated adapters.",
+      "tags": [
+        "mega",
+        "autonomy"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D17 — Building Portable Agent Control Planes",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What is the common shape of non-code automation?",
+      "answer": "Observe → classify → route → execute → verify → communicate.",
+      "explanation": "",
+      "tags": [
+        "mega",
+        "automation"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D19 — Automating Work Beyond Code",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    },
+    {
+      "question": "What improves in a 'self-improving' system?",
+      "answer": "The control plane (skills, rules, routing, tools), not the model weights.",
+      "explanation": "Agents can propose their own improvements, but not approve them.",
+      "tags": [
+        "mega",
+        "automation"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "note",
+        "title": "MEGA D20 — Building Self-Improving Engineering Systems",
+        "url": "",
+        "author": "Sefira Library"
+      }
+    }
+  ]
+}

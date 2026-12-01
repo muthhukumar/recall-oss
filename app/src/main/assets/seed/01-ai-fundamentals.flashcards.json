@@ -1,0 +1,294 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "AI Fundamentals",
+    "description": "How modern models learn, generalise and fail.",
+    "tags": [
+      "ai"
+    ],
+    "source": null
+  },
+  "cards": [
+    {
+      "question": "What is the difference between AI, machine learning and deep learning?",
+      "answer": "Deep learning ⊂ machine learning ⊂ AI.",
+      "explanation": "AI is the broad goal of machines doing intelligent tasks; ML learns patterns from data instead of hand-written rules; deep learning is ML with many-layered neural networks.",
+      "tags": [
+        "basics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Supervised vs unsupervised learning?",
+      "answer": "Supervised learns from labelled examples; unsupervised finds structure in unlabelled data.",
+      "explanation": "Spam classification is supervised (emails tagged spam/not). Customer clustering is unsupervised.",
+      "tags": [
+        "basics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is reinforcement learning?",
+      "answer": "Learning by acting and receiving rewards or penalties.",
+      "explanation": "An agent learns a policy that maximises long-term reward, like AlphaGo improving through self-play.",
+      "tags": [
+        "basics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is overfitting?",
+      "answer": "When a model memorises training data and does worse on new data.",
+      "explanation": "Signs: training loss keeps falling while validation loss rises. Fixes: more data, regularisation, dropout, early stopping.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why keep separate training, validation and test sets?",
+      "answer": "To tune on one set and get an unbiased final score on data never used for decisions.",
+      "explanation": "If you tune hyperparameters on the test set, its score stops being an honest estimate.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does gradient descent do?",
+      "answer": "Repeatedly nudges the weights in the direction that lowers the loss.",
+      "explanation": "The gradient points uphill, so you step the opposite way, scaled by the learning rate.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is backpropagation?",
+      "answer": "Using the chain rule to compute how much each weight contributed to the error.",
+      "explanation": "It gives the gradients that gradient descent needs, layer by layer from the output back.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What goes wrong if the learning rate is too high or too low?",
+      "answer": "Too high: training diverges or bounces. Too low: training crawls or stalls.",
+      "explanation": "Schedules like warmup then decay are common for large models.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a loss function?",
+      "answer": "A number measuring how wrong the model's predictions are.",
+      "explanation": "Cross-entropy for classification and next-token prediction, mean squared error for regression.",
+      "tags": [
+        "training"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is an embedding?",
+      "answer": "A vector of numbers representing an item so that similar items are close together.",
+      "explanation": "Words, sentences, images or users can all be embedded; distance in that space approximates meaning.",
+      "tags": [
+        "representations"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "How is cosine similarity used with embeddings?",
+      "answer": "It compares the angle between two vectors to score how alike they are.",
+      "explanation": "1 means same direction, 0 unrelated; it ignores vector length, which mostly reflects frequency, not meaning.",
+      "tags": [
+        "representations"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a transformer?",
+      "answer": "A neural network architecture built around self-attention instead of recurrence.",
+      "explanation": "Introduced in 2017; it processes all tokens in parallel, which made training on huge datasets practical.",
+      "tags": [
+        "architecture"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "author": "Vaswani et al., 2017"
+      }
+    },
+    {
+      "question": "What does self-attention compute?",
+      "answer": "For each token, a weighted mix of every other token's information.",
+      "explanation": "Weights come from comparing a token's query vector with the others' key vectors; the mix is over their value vectors.",
+      "tags": [
+        "architecture"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "author": "Vaswani et al., 2017"
+      }
+    },
+    {
+      "question": "Why do transformers need positional encodings?",
+      "answer": "Attention alone ignores word order, so position information is added in.",
+      "explanation": "Without it, 'dog bites man' and 'man bites dog' would look the same.",
+      "tags": [
+        "architecture"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "author": "Vaswani et al., 2017"
+      }
+    },
+    {
+      "question": "What does a tokenizer do?",
+      "answer": "Splits text into sub-word pieces (tokens) and maps them to IDs.",
+      "explanation": "In English one token is roughly 4 characters or ¾ of a word; models never see raw characters.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is pre-training?",
+      "answer": "Training a model on a huge general corpus to predict the next token.",
+      "explanation": "It produces a base model with broad knowledge but no assistant behaviour yet.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is fine-tuning?",
+      "answer": "Further training a pre-trained model on a smaller, task-specific dataset.",
+      "explanation": "Cheaper than training from scratch because the model already knows language.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is RLHF?",
+      "answer": "Reinforcement learning from human feedback: tuning a model towards answers people prefer.",
+      "explanation": "Humans rank outputs, a reward model learns those preferences, and the LLM is optimised against it.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Training language models to follow instructions with human feedback",
+        "url": "https://arxiv.org/abs/2203.02155",
+        "author": "Ouyang et al., 2022"
+      }
+    },
+    {
+      "question": "What does LoRA do?",
+      "answer": "Fine-tunes a model by training small low-rank matrices instead of all the weights.",
+      "explanation": "It needs far less memory and produces tiny adapter files you can swap in and out.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "url": "https://arxiv.org/abs/2106.09685",
+        "author": "Hu et al., 2021"
+      }
+    },
+    {
+      "question": "What did the Chinchilla paper find about scaling?",
+      "answer": "For a fixed compute budget, model size and training tokens should grow together.",
+      "explanation": "Roughly 20 training tokens per parameter; many earlier models were undertrained for their size.",
+      "tags": [
+        "scaling"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Training Compute-Optimal Large Language Models",
+        "url": "https://arxiv.org/abs/2203.15556",
+        "author": "Hoffmann et al., 2022"
+      }
+    },
+    {
+      "question": "What is a context window?",
+      "answer": "The maximum number of tokens a model can consider at once.",
+      "explanation": "Prompt, history, documents and the answer all share it.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does sampling temperature control?",
+      "answer": "How random the next-token choice is.",
+      "explanation": "Low temperature picks likely tokens (focused, repetitive); high temperature flattens the odds (varied, riskier). Low is not the same as factual.",
+      "tags": [
+        "llm"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a hallucination (confabulation)?",
+      "answer": "Fluent, confident output that is false.",
+      "explanation": "Models optimise for plausible text; grounding, tools and verification reduce it.",
+      "tags": [
+        "limits"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is quantization?",
+      "answer": "Storing model weights with fewer bits (e.g. 4-bit instead of 16-bit).",
+      "explanation": "It shrinks memory and speeds up inference for a small loss in quality.",
+      "tags": [
+        "inference"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a mixture-of-experts (MoE) model?",
+      "answer": "A model built from many smaller \"expert\" sub-networks, where a small router picks just 1–2 of them to process each token.",
+      "explanation": "Like a hospital with many specialists and a triage nurse: each patient sees a couple of doctors, not all of them. So the model can hold a huge number of parameters while each token only pays for the few experts it visits (Mixtral 8x7B: ~47B parameters in total, ~13B used per token). The catch: every expert must still fit in memory, and the experts aren't neat topics like \"math\"; the router learns its own split during training.",
+      "tags": [
+        "architecture"
+      ],
+      "timestamp": "",
+      "source": null
+    }
+  ]
+}

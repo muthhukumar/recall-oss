@@ -1,0 +1,266 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "General Knowledge",
+    "description": "Science, the world and how things work.",
+    "tags": [
+      "general"
+    ],
+    "source": null
+  },
+  "cards": [
+    {
+      "question": "What is the speed of light in a vacuum?",
+      "answer": "About 300,000 km per second (299,792,458 m/s).",
+      "explanation": "Light from the Sun takes about 8 minutes 20 seconds to reach Earth.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the most abundant gas in Earth's atmosphere?",
+      "answer": "Nitrogen, about 78%.",
+      "explanation": "Oxygen is about 21%, argon about 0.9%, carbon dioxide about 0.04%.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the powerhouse of the cell?",
+      "answer": "The mitochondrion.",
+      "explanation": "It produces ATP through cellular respiration and has its own DNA.",
+      "tags": [
+        "biology"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is DNA's double helix made of?",
+      "answer": "Two strands of nucleotides paired A–T and C–G.",
+      "explanation": "Described by Watson and Crick in 1953, using Rosalind Franklin's X-ray images.",
+      "tags": [
+        "biology"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the largest planet in the Solar System?",
+      "answer": "Jupiter.",
+      "explanation": "It's more than twice as massive as all the other planets combined.",
+      "tags": [
+        "space"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why is the sky blue?",
+      "answer": "Air molecules scatter short blue wavelengths of sunlight more than red ones.",
+      "explanation": "This is Rayleigh scattering; at sunset light travels through more air, so reds remain.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What causes the seasons on Earth?",
+      "answer": "The tilt of Earth's axis (about 23.4°), not its distance from the Sun.",
+      "explanation": "The hemisphere tilted towards the Sun gets more direct light and longer days.",
+      "tags": [
+        "space"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is absolute zero?",
+      "answer": "0 kelvin, or −273.15 °C: the lowest possible temperature.",
+      "explanation": "At it, particles have the minimum possible thermal motion.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does E = mc² mean?",
+      "answer": "Mass and energy are equivalent; a little mass holds a huge amount of energy.",
+      "explanation": "c² is enormous, which is why nuclear reactions release so much energy.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the largest ocean?",
+      "answer": "The Pacific Ocean.",
+      "explanation": "It covers about a third of Earth's surface, more than all land combined.",
+      "tags": [
+        "geography"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the longest river in the world?",
+      "answer": "The Nile or the Amazon, depending on how it's measured.",
+      "explanation": "Both are around 6,400–7,000 km; the source points and channels are disputed.",
+      "tags": [
+        "geography"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the tallest mountain above sea level?",
+      "answer": "Mount Everest, about 8,849 m.",
+      "explanation": "Mauna Kea is taller from its base on the ocean floor.",
+      "tags": [
+        "geography"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the smallest country in the world?",
+      "answer": "Vatican City.",
+      "explanation": "About 0.44 km², entirely inside Rome.",
+      "tags": [
+        "geography"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does GDP measure?",
+      "answer": "The total value of goods and services produced in a country in a period.",
+      "explanation": "It measures output, not wellbeing or wealth distribution.",
+      "tags": [
+        "economics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is inflation?",
+      "answer": "A general rise in prices, meaning money buys less over time.",
+      "explanation": "Central banks usually target around 2% a year.",
+      "tags": [
+        "economics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is compound interest?",
+      "answer": "Earning interest on previous interest as well as the original amount.",
+      "explanation": "Rule of 72: divide 72 by the yearly rate to estimate years to double.",
+      "tags": [
+        "economics"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Who proposed natural selection?",
+      "answer": "Charles Darwin (and, independently, Alfred Russel Wallace).",
+      "explanation": "On the Origin of Species was published in 1859.",
+      "tags": [
+        "history",
+        "biology"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "When did humans first land on the Moon?",
+      "answer": "20 July 1969, on Apollo 11.",
+      "explanation": "Neil Armstrong and Buzz Aldrin walked on the surface; Michael Collins orbited.",
+      "tags": [
+        "history",
+        "space"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What did the printing press change?",
+      "answer": "It made books cheap to copy, spreading literacy and ideas across Europe.",
+      "explanation": "Gutenberg's movable-type press dates from about 1440.",
+      "tags": [
+        "history"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is photosynthesis?",
+      "answer": "Plants using sunlight to turn carbon dioxide and water into sugar and oxygen.",
+      "explanation": "It happens in chloroplasts and is the source of nearly all oxygen in the atmosphere.",
+      "tags": [
+        "biology"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "How many bones are in the adult human body?",
+      "answer": "206.",
+      "explanation": "Babies are born with around 270; many fuse as they grow.",
+      "tags": [
+        "biology"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the hardest natural material?",
+      "answer": "Diamond.",
+      "explanation": "It's pure carbon in a rigid crystal lattice.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a light-year?",
+      "answer": "The distance light travels in a year, about 9.46 trillion km.",
+      "explanation": "It's a distance, not a time.",
+      "tags": [
+        "space"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the Fermi paradox?",
+      "answer": "If intelligent life is likely, why haven't we seen any evidence of it?",
+      "explanation": "Proposed answers range from life being rare to civilisations not lasting or not being detectable.",
+      "tags": [
+        "space"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the placebo effect?",
+      "answer": "Real improvement from a treatment with no active ingredient, driven by expectation.",
+      "explanation": "It's why trials compare against a placebo, ideally double-blind.",
+      "tags": [
+        "science"
+      ],
+      "timestamp": "",
+      "source": null
+    }
+  ]
+}

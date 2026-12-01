@@ -1,0 +1,309 @@
+{
+  "format": "sefira-flashcards",
+  "version": 1,
+  "deck": {
+    "title": "System Design: Scale & Trade-offs",
+    "description": "Consistency, availability and staying up under load.",
+    "tags": [
+      "system-design"
+    ],
+    "source": null
+  },
+  "cards": [
+    {
+      "question": "What does the CAP theorem say?",
+      "answer": "During a network partition, a distributed system must choose consistency or availability.",
+      "explanation": "Partitions will happen, so the real choice is CP (refuse some requests) or AP (serve possibly stale data).",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What does PACELC add to CAP?",
+      "answer": "Even without a partition, you trade latency against consistency.",
+      "explanation": "If Partition: Availability vs Consistency; Else: Latency vs Consistency.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Strong vs eventual consistency?",
+      "answer": "Strong: every read sees the latest write. Eventual: replicas converge if writes stop.",
+      "explanation": "Eventual consistency is faster and more available but can show stale data.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What is a quorum (R + W > N)?",
+      "answer": "Reads and writes each touch enough replicas that they must overlap.",
+      "explanation": "With N=3, W=2, R=2, every read sees at least one replica with the latest write.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "Dynamo: Amazon's Highly Available Key-value Store",
+        "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+        "author": "DeCandia et al., 2007"
+      }
+    },
+    {
+      "question": "What is Raft for?",
+      "answer": "Getting a cluster of nodes to agree on an ordered log, even if some fail.",
+      "explanation": "A leader is elected and replicates entries; a majority must acknowledge them. Used by etcd and Consul.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "The Raft Consensus Algorithm",
+        "url": "https://raft.github.io",
+        "author": "Ongaro & Ousterhout"
+      }
+    },
+    {
+      "question": "Vertical vs horizontal scaling?",
+      "answer": "Vertical: a bigger machine. Horizontal: more machines.",
+      "explanation": "Vertical is simpler but has a ceiling; horizontal needs stateless services or partitioned data.",
+      "tags": [
+        "scaling"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why make services stateless?",
+      "answer": "So any instance can handle any request and instances can be added or removed freely.",
+      "explanation": "Session state moves to a shared store like Redis or a signed token.",
+      "tags": [
+        "scaling"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Latency vs throughput?",
+      "answer": "Latency is how long one request takes; throughput is how many complete per second.",
+      "explanation": "Batching raises throughput but can hurt latency.",
+      "tags": [
+        "performance"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why look at p99 latency, not the average?",
+      "answer": "Averages hide the slow tail that real users hit.",
+      "explanation": "With many backend calls per page, most users eventually see the p99.",
+      "tags": [
+        "performance"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/",
+        "author": "Google"
+      }
+    },
+    {
+      "question": "What are SLI, SLO and SLA?",
+      "answer": "Indicator (what you measure), objective (the target), agreement (the promise with penalties).",
+      "explanation": "E.g. SLI = success rate, SLO = 99.9% over 30 days, SLA = refunds below 99.5%.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/",
+        "author": "Google"
+      }
+    },
+    {
+      "question": "What is an error budget?",
+      "answer": "The amount of unreliability an SLO allows, e.g. 0.1% of requests.",
+      "explanation": "While budget remains, ship features; when it's spent, focus on reliability.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/",
+        "author": "Google"
+      }
+    },
+    {
+      "question": "How much downtime does 99.9% allow?",
+      "answer": "About 43 minutes a month (8.8 hours a year).",
+      "explanation": "99.99% allows about 4.3 minutes a month.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does a circuit breaker do?",
+      "answer": "Stops calling a failing dependency for a while, failing fast instead.",
+      "explanation": "It prevents cascading failures and gives the dependency time to recover; half-open state tests it again.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Why add jitter to exponential backoff?",
+      "answer": "So clients that failed together don't all retry at the same moment.",
+      "explanation": "Without jitter, retries arrive in synchronised waves that knock the service down again.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is backpressure?",
+      "answer": "A slow consumer signalling producers to slow down instead of being overwhelmed.",
+      "explanation": "Bounded queues and rejecting excess work keep latency predictable.",
+      "tags": [
+        "reliability"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a dead-letter queue?",
+      "answer": "Where messages go after repeatedly failing to process.",
+      "explanation": "Keeps poison messages from blocking the queue and lets you inspect or replay them.",
+      "tags": [
+        "messaging"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is the outbox pattern?",
+      "answer": "Writing an event to an outbox table in the same transaction as the data change, then publishing it.",
+      "explanation": "Avoids the dual-write problem where the DB commits but the message is lost (or vice versa).",
+      "tags": [
+        "messaging"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a saga?",
+      "answer": "A long business transaction split into steps, each with a compensating action if a later step fails.",
+      "explanation": "Used instead of distributed transactions across microservices.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is CQRS?",
+      "answer": "Separating the write model (commands) from the read model (queries).",
+      "explanation": "Lets each side scale and be shaped independently, often with event-driven updates to read views.",
+      "tags": [
+        "patterns"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is event sourcing?",
+      "answer": "Storing every change as an immutable event and deriving current state from them.",
+      "explanation": "Gives a full audit log and replay, at the cost of more complex queries and schema evolution.",
+      "tags": [
+        "patterns"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "Monolith vs microservices?",
+      "answer": "One deployable app vs many small independently deployed services.",
+      "explanation": "Microservices help large teams scale; they add network failures, ops cost and data consistency problems. Start with a modular monolith.",
+      "tags": [
+        "architecture"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a hot partition (hot key)?",
+      "answer": "One shard or key receiving far more traffic than the rest.",
+      "explanation": "Fixes: better shard keys, salting the key, or caching the hot item.",
+      "tags": [
+        "scaling"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What does a Bloom filter tell you?",
+      "answer": "Whether an item is definitely not in a set, or possibly in it.",
+      "explanation": "Tiny memory, no false negatives; databases use it to skip disk reads.",
+      "tags": [
+        "data-structures"
+      ],
+      "timestamp": "",
+      "source": null
+    },
+    {
+      "question": "What is a write-ahead log (WAL)?",
+      "answer": "An append-only log where changes are recorded before being applied.",
+      "explanation": "After a crash, the database replays the log to recover committed changes.",
+      "tags": [
+        "databases"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "book",
+        "title": "Designing Data-Intensive Applications",
+        "url": "",
+        "author": "Martin Kleppmann"
+      }
+    },
+    {
+      "question": "What is a leader election for?",
+      "answer": "Choosing one node to coordinate so only one does a job at a time.",
+      "explanation": "Built on consensus (Raft/ZooKeeper) or leases; fencing tokens stop an old leader acting after it lost the role.",
+      "tags": [
+        "distributed"
+      ],
+      "timestamp": "",
+      "source": {
+        "kind": "article",
+        "title": "The Raft Consensus Algorithm",
+        "url": "https://raft.github.io",
+        "author": "Ongaro & Ousterhout"
+      }
+    }
+  ]
+}
